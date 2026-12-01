@@ -8,11 +8,6 @@ A static, mobile-first digital wedding invitation card for **Senova Mostafa** an
 
 `https://shahzahidnewaz.github.io/Our-Wedding-Card/`
 
-## Event Details
-
-- **Date:** Wednesday, 16th December 2026
-- **Time:** 01:00 PM
-- **Venue:** Sea Shell Party Center, Rajlokhi, Uttara, Dhaka
 
 ## Features
 
