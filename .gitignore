@@ -1,21 +1,7 @@
-# Local backups and previews
-*.backup*.html
-*.bak
-preview-*.html
-
-# Local design & helper files
 Design/
 Open Card.bat
-
-# AI tools & editors
-.claude/
+*.backup*.html
+preview-*.html
 .vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS generated files
 .DS_Store
 Thumbs.db
-desktop.ini
