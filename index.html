@@ -31,9 +31,9 @@ body{
   font-family:'Cormorant Garamond',Georgia,serif;
   color:var(--ink);
   background:
-    radial-gradient(circle at 50% 18%,rgba(255,251,244,.65),transparent 58%),
-    radial-gradient(circle at 50% 85%,rgba(196,174,142,.35),transparent 62%),
-    linear-gradient(160deg,#e7dfd2 0%,#d7cbb8 52%,#cbbba4 100%);
+    radial-gradient(circle at 50% 18%,rgba(255,250,242,.42),transparent 58%),
+    radial-gradient(circle at 50% 85%,rgba(164,138,104,.32),transparent 62%),
+    linear-gradient(158deg,#dfd3bf 0%,#cab89d 52%,#b59e7f 100%);
   min-height:100vh;
   overflow-x:hidden;
 }
@@ -178,8 +178,6 @@ main::before{
 
 #cover{
   --cw:min(100vw,430px);
-  --W:max(var(--cw),56.34vh);
-  --off:calc((var(--cw) - var(--W))/2);
   position:fixed;
   top:0;
   bottom:0;
@@ -192,36 +190,63 @@ main::before{
   user-select:none;
   -webkit-tap-highlight-color:transparent;
   perspective:2000px;
+  box-shadow:
+    0 28px 90px rgba(48,29,10,.36),
+    0 8px 24px rgba(48,29,10,.18),
+    0 0 0 1px rgba(176,138,79,.42);
+  transition:box-shadow .45s ease;
 }
-.pc{position:absolute;inset:0}
+@media (min-width:460px) and (min-height:660px){
+  #cover{
+    top:18px;
+    bottom:18px;
+    border-radius:12px;
+  }
+}
+.pc{position:absolute;inset:0;pointer-events:none}
 .pi{
   position:absolute;
   inset:0;
-  background:url(assets/envelope.jpg) var(--off) center/var(--W) auto no-repeat,#efe8da;
+  background:url(assets/envelope.jpg) center/100% 100% no-repeat,#f4ede1;
+}
+.flap-trim{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
 }
 .pc-t{
-  z-index:3;
+  z-index:4;
   transform-origin:50% 0;
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
+  filter:drop-shadow(0 10px 20px rgba(66,40,14,.22)) drop-shadow(0 2px 5px rgba(66,40,14,.14));
   transition:transform 1.15s cubic-bezier(.55,.04,.22,1),opacity .55s ease .75s;
 }
 .pc-b{
-  z-index:1;
+  z-index:3;
+  filter:drop-shadow(0 -5px 12px rgba(70,46,18,.15)) drop-shadow(0 -1px 3px rgba(70,46,18,.10));
   transition:transform 1.2s cubic-bezier(.65,0,.25,1) .12s,opacity .6s ease .75s;
 }
-.pc-t .pi{clip-path:polygon(0 0,100% 0,100% 3.5%,58.5% 39.2%,50% 50%,41.5% 39.2%,0 1.8%)}
-.pc-b .pi{clip-path:polygon(0 100%,100% 100%,100% 97.7%,58.5% 61.6%,50% 50%,41.5% 61.6%,0 96.8%)}
+.pc-t .pi{clip-path:polygon(0 0,100% 0,100% 1.1%,55% 42%,50% 46.6%,45% 42%,0 1.1%)}
+.pc-b .pi{clip-path:polygon(0 98.6%,45% 58.9%,50% 54.5%,55% 58.9%,100% 99.4%,100% 100%,0 100%)}
 .pc-l,.pc-r{
   z-index:2;
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
   transition:transform 1.25s cubic-bezier(.58,.02,.24,1) .06s,opacity .5s ease .85s;
 }
-.pc-l{transform-origin:0 50%}
-.pc-r{transform-origin:100% 50%}
-.pc-l .pi{clip-path:polygon(0 1.8%,41.5% 39.2%,41.5% 61.6%,0 96.8%)}
-.pc-r .pi{clip-path:polygon(100% 3.5%,58.5% 39.2%,58.5% 61.6%,100% 97.7%)}
+.pc-l{
+  transform-origin:0 50%;
+  filter:drop-shadow(2px 0 7px rgba(72,48,20,.12));
+}
+.pc-r{
+  transform-origin:100% 50%;
+  filter:drop-shadow(-2px 0 7px rgba(72,48,20,.12));
+}
+.pc-l .pi{clip-path:polygon(0 0,52% 50%,0 100%)}
+.pc-r .pi{clip-path:polygon(100% 0,48% 50%,100% 100%)}
 
 #center{
   position:absolute;
@@ -238,22 +263,22 @@ main::before{
 }
 .seal-cushion{
   position:absolute;
-  width:210px;
-  height:210px;
+  width:176px;
+  height:176px;
   border-radius:50%;
-  background:radial-gradient(circle,rgba(255,250,240,.85) 0%,rgba(244,234,216,.52) 42%,rgba(232,216,188,.14) 64%,transparent 76%);
+  background:radial-gradient(circle,rgba(223,194,140,.32) 0%,rgba(176,138,79,.10) 46%,transparent 72%);
   animation:auraPulse 3.2s ease-in-out infinite;
   pointer-events:none;
 }
 @keyframes auraPulse{
-  0%,100%{transform:scale(.96);opacity:.82}
+  0%,100%{transform:scale(.96);opacity:.72}
   50%{transform:scale(1.04);opacity:1}
 }
 #seal{
   position:relative;
   width:156px;
   height:150px;
-  filter:drop-shadow(2px 8px 12px rgba(96,68,40,.28));
+  filter:drop-shadow(0 9px 16px rgba(64,40,16,.34)) drop-shadow(0 2px 5px rgba(64,40,16,.22));
   transition:transform .34s cubic-bezier(.22,.61,.36,1),filter .34s ease;
 }
 #cover:hover #seal{
@@ -357,7 +382,7 @@ main::before{
   position:absolute;
   left:0;
   right:0;
-  top:calc(50.2% + 102px);
+  top:calc(50.2% + 122px);
   text-align:center;
   z-index:70;
   transition:opacity .4s ease,transform .4s ease;
@@ -367,13 +392,13 @@ main::before{
   display:inline-flex;
   align-items:center;
   gap:10px;
-  padding:8px 22px;
+  padding:9px 24px;
   border-radius:999px;
-  background:rgba(255,252,246,.82);
-  backdrop-filter:blur(6px);
-  -webkit-backdrop-filter:blur(6px);
-  border:1px solid rgba(186,150,92,.48);
-  box-shadow:0 6px 20px rgba(90,66,34,.15);
+  background:rgba(255,252,246,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(176,138,79,.52);
+  box-shadow:0 8px 24px rgba(72,48,20,.15),inset 0 1px 0 rgba(255,255,255,.95);
 }
 .hint-pill span{
   font-family:'Jost',sans-serif;
@@ -391,6 +416,7 @@ main::before{
 #cover.untie .sh.l{transform:translate(-52px,86px) rotate(-22deg) scale(.86);opacity:0}
 #cover.untie .sh.r{transform:translate(52px,86px) rotate(22deg) scale(.86);opacity:0}
 #cover.untie .hint{opacity:0;transform:translateY(8px)}
+#cover.open{box-shadow:none}
 #cover.open .pc-l{transform:rotateY(-168deg);opacity:0;filter:drop-shadow(0 0 14px rgba(85,63,34,.28))}
 #cover.open .pc-r{transform:rotateY(168deg);opacity:0;filter:drop-shadow(0 0 14px rgba(85,63,34,.28))}
 #cover.open .pc-t{transform:rotateX(172deg);opacity:0;filter:drop-shadow(0 8px 16px rgba(85,63,34,.22))}
@@ -1150,8 +1176,20 @@ body.locked main{
 <body class="locked">
 
 <div id="cover" role="button" tabindex="0" aria-label="Tap the wax seal to open wedding invitation">
-  <div class="pc pc-t"><div class="pi"></div></div>
-  <div class="pc pc-b"><div class="pi"></div></div>
+  <div class="pc pc-t">
+    <div class="pi"></div>
+    <svg class="flap-trim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 0 1.1 L 45 42.0 L 50 46.6 L 55 42.0 L 100 1.1" fill="none" stroke="rgba(255,252,246,0.92)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      <path d="M 0 0.4 L 45 41.2 L 50 45.8 L 55 41.2 L 100 0.4" fill="none" stroke="rgba(176,138,79,0.42)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </div>
+  <div class="pc pc-b">
+    <div class="pi"></div>
+    <svg class="flap-trim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 0 98.6 L 45 58.9 L 50 54.5 L 55 58.9 L 100 99.4" fill="none" stroke="rgba(255,252,246,0.88)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+      <path d="M 0 99.4 L 45 59.7 L 50 55.3 L 55 59.7 L 100 100" fill="none" stroke="rgba(176,138,79,0.34)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </div>
   <div class="pc pc-l"><div class="pi"></div></div>
   <div class="pc pc-r"><div class="pi"></div></div>
 
