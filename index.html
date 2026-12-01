@@ -629,28 +629,65 @@ body.locked main{
 .hands-wrap::before{
   content:"";
   position:absolute;
-  left:51%;
-  top:20%;
-  width:calc(var(--u)*24);
-  height:calc(var(--u)*24);
+  left:52.2%;
+  top:17.5%;
+  width:calc(var(--u)*26);
+  height:calc(var(--u)*26);
   transform:translate(-50%,-50%);
   border-radius:50%;
-  background:radial-gradient(circle,rgba(255,244,210,.92) 0%,rgba(236,204,136,.32) 45%,transparent 72%);
+  background:radial-gradient(circle,rgba(255,250,224,.95) 0%,rgba(236,204,136,.38) 38%,rgba(223,194,140,.10) 60%,transparent 75%);
   pointer-events:none;
+  animation:ringGlow 3.2s ease-in-out infinite;
+}
+.ring-shimmer{
+  position:absolute;
+  left:52.2%;
+  top:17.5%;
+  width:calc(var(--u)*15);
+  height:calc(var(--u)*15);
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(255,250,225,.42) 18deg,transparent 38deg,transparent 180deg,rgba(255,250,225,.36) 198deg,transparent 218deg);
+  -webkit-mask-image:radial-gradient(circle,#000 10%,transparent 70%);
+  mask-image:radial-gradient(circle,#000 10%,transparent 70%);
+  pointer-events:none;
+  animation:shimmerSpin 5.5s linear infinite;
 }
 .ring-sparkle{
   position:absolute;
   left:52.2%;
   top:17.5%;
-  width:calc(var(--u)*4.2);
-  height:calc(var(--u)*4.2);
+  width:calc(var(--u)*5.2);
+  height:calc(var(--u)*5.2);
   transform:translate(-50%,-50%);
   pointer-events:none;
+  filter:drop-shadow(0 0 6px rgba(255,244,200,.95));
   animation:twinkle 2.8s ease-in-out infinite;
 }
+.ring-sparkle-2{
+  position:absolute;
+  left:50.4%;
+  top:15.8%;
+  width:calc(var(--u)*3.1);
+  height:calc(var(--u)*3.1);
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  filter:drop-shadow(0 0 5px rgba(255,244,200,.9));
+  animation:twinkle 2.8s ease-in-out 1.25s infinite;
+}
+@keyframes ringGlow{
+  0%,100%{transform:translate(-50%,-50%) scale(.88);opacity:.62}
+  50%{transform:translate(-50%,-50%) scale(1.16);opacity:1}
+}
 @keyframes twinkle{
-  0%,100%{transform:translate(-50%,-50%) scale(.65) rotate(0deg);opacity:.45}
-  50%{transform:translate(-50%,-50%) scale(1.15) rotate(18deg);opacity:1}
+  0%,100%{transform:translate(-50%,-50%) scale(.5) rotate(0deg);opacity:.28}
+  45%{transform:translate(-50%,-50%) scale(1.22) rotate(22deg);opacity:1}
+  70%{transform:translate(-50%,-50%) scale(.82) rotate(12deg);opacity:.65}
+}
+@keyframes shimmerSpin{
+  0%{transform:translate(-50%,-50%) rotate(0deg) scale(.92);opacity:.55}
+  50%{transform:translate(-50%,-50%) rotate(180deg) scale(1.08);opacity:.9}
+  100%{transform:translate(-50%,-50%) rotate(360deg) scale(.92);opacity:.55}
 }
 .h-hands{
   width:100%;
@@ -1281,8 +1318,12 @@ body.locked main{
 
       <div class="hands-wrap reveal d2">
         <img class="h-hands ink-art" src="assets/hands-ring.png" alt="Illustration of hands exchanging a wedding ring">
+        <div class="ring-shimmer" aria-hidden="true"></div>
         <svg class="ring-sparkle" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" fill="#fff8dc" stroke="#c8a25d" stroke-width=".8"/>
+          <path d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" fill="#fffaf0" stroke="#c8a25d" stroke-width=".8"/>
+        </svg>
+        <svg class="ring-sparkle-2" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2 L13.8 10.2 L22 12 L13.8 13.8 L12 22 L10.2 13.8 L2 12 L10.2 10.2 Z" fill="#fffaf0" stroke="#c8a25d" stroke-width=".8"/>
         </svg>
       </div>
 
