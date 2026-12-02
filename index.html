@@ -616,7 +616,7 @@ body.locked main{
   line-height:1.55;
   padding:.15em .45em;
   white-space:nowrap;
-  transform:translateY(calc(var(--u)*.3));
+  transform:translate(calc(var(--u)*-2),calc(var(--u)*.3));
 }
 
 .hands-wrap{
@@ -1105,10 +1105,12 @@ body.locked main{
   margin-top:calc(var(--u)*4.5);
 }
 .btn-gold{
-  display:inline-flex;
+  display:flex;
   align-items:center;
+  justify-content:center;
   gap:8px;
-  padding:calc(var(--u)*2.9) calc(var(--u)*6.2);
+  width:100%;
+  padding:calc(var(--u)*3.1) calc(var(--u)*6.2);
   border-radius:999px;
   text-decoration:none;
   font-family:'Jost',sans-serif;
@@ -1125,27 +1127,6 @@ body.locked main{
   touch-action:manipulation;
 }
 .btn-gold:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(110,74,30,.22)}
-.btn-outline{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:calc(var(--u)*2.8) calc(var(--u)*5.2);
-  border-radius:999px;
-  text-decoration:none;
-  font-family:'Jost',sans-serif;
-  font-weight:400;
-  font-size:max(10px,calc(var(--u)*2.4));
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--brown-mid);
-  background:rgba(255,252,246,.8);
-  border:1px solid rgba(176,138,79,.5);
-  box-shadow:0 4px 12px rgba(90,62,28,.05);
-  transition:transform .25s ease,background .25s ease;
-  cursor:pointer;
-  touch-action:manipulation;
-}
-.btn-outline:hover{transform:translateY(-1px);background:#fffdf8}
 
 .p4-count{
   display:flex;
@@ -1261,7 +1242,7 @@ body.locked main{
     <div class="seal-ripple"></div>
 
     <div id="seal">
-      <div class="sh l"><img src="assets/seal-wedding.png" alt="Z and S wedding wax seal"></div>
+      <div class="sh l"><img src="assets/seal-wedding.png" alt="S and Z wedding wax seal"></div>
       <div class="sh r"><img src="assets/seal-wedding.png" alt=""></div>
       <svg class="seal-crack" viewBox="0 0 100 100" aria-hidden="true">
         <path d="M54 6 L46 22 L57 48 L45 72 L52 94"/>
@@ -1313,7 +1294,7 @@ body.locked main{
             </linearGradient>
           </defs>
         </svg>
-        <div class="crest-letters foil">Z &amp; S</div>
+        <div class="crest-letters foil">S &amp; Z</div>
       </div>
 
       <div class="hands-wrap reveal d2">
@@ -1470,7 +1451,6 @@ body.locked main{
 
       <div class="p4-actions">
         <a class="btn-gold" href="https://www.google.com/maps/place/Sea+Shell+Restaurant+%26+Party+Palace/@23.8641835,90.4004035,17z/data=!3m1!4b1!4m6!3m5!1s0x3755c53f71bbb1cb:0x43c0a4a7802edddd!8m2!3d23.8641835!4d90.4004035!16s%2Fg%2F11j1hjdt5c!5m1!1e1" target="_blank" rel="noopener">Open in Maps</a>
-        <button type="button" class="btn-outline" id="saveCal">Save Date</button>
       </div>
     </div>
 
@@ -1668,30 +1648,6 @@ if('IntersectionObserver' in window){
   }
   requestAnimationFrame(loop);
 })();
-
-document.getElementById('saveCal').addEventListener('click',()=>{
-  const ics=[
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Zahid & Senova//Wedding Invitation//EN',
-    'BEGIN:VEVENT',
-    'UID:zahid-senova-20261216@wedding',
-    'DTSTAMP:20261201T000000Z',
-    'DTSTART:20261216T070000Z',
-    'DTEND:20261216T110000Z',
-    'SUMMARY:Wedding of Shah Md Zahid Newaz & Senova Mostafa',
-    'LOCATION:Sea Shell Party Center, Rajlokkhi, Uttara, Dhaka',
-    'DESCRIPTION:Together with their families, Shah Md Zahid Newaz & Senova Mostafa invite you to celebrate their wedding.',
-    'END:VEVENT',
-    'END:VCALENDAR'
-  ].join('\r\n');
-  const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download='Zahid-Senova-Wedding.ics';
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-});
 
 const target=new Date('2026-12-16T13:00:00+06:00');
 const cd=document.getElementById('cd'),ch=document.getElementById('ch'),cm=document.getElementById('cm'),cs=document.getElementById('cs');

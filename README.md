@@ -14,7 +14,6 @@ A static, mobile-first digital wedding invitation card for **Senova Mostafa** an
 - Interactive wax-seal envelope cover with particle burst animation and **Replay Envelope** control
 - Scroll-revealed sections covering the invitation, wedding details timeline, and venue directions
 - Illustrated map card with direct Google Maps link
-- **Save Date** button that downloads a `Zahid-Senova-Wedding.ics` calendar event
 - Live countdown timer to the ceremony (`2026-12-16T13:00:00+06:00`)
 
 ## Project Structure
